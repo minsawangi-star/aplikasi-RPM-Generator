@@ -1,44 +1,20 @@
-# Generator RPM (Rencana Pembelajaran Mendalam) AI
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+</div>
 
-Aplikasi web berbasis React dan AI (Google Gemini) untuk membantu guru menyusun Rencana Pembelajaran Mendalam sesuai format Permendikdasmen No. 1 Tahun 2026.
+# Run and deploy your AI Studio app
 
-## Cara Deploy Otomatis ke Netlify
+This contains everything you need to run your app locally.
 
-Aplikasi ini sudah dikonfigurasi untuk siap deploy.
+View your app in AI Studio: https://ai.studio/apps/drive/1uor89yURCZF0-3VTU-JM8qXLSYSIdygx
 
-### Langkah 1: Push ke GitHub
-1. Buat repository baru di GitHub.
-2. Upload semua file project ini ke repository tersebut.
+## Run Locally
 
-### Langkah 2: Hubungkan ke Netlify
-1. Buka [Netlify](https://www.netlify.com/).
-2. Klik **Add new site** > **Import an existing project**.
-3. Pilih **GitHub** dan pilih repository yang baru Anda buat.
+**Prerequisites:**  Node.js
 
-### Langkah 3: Konfigurasi Build (Otomatis)
-Karena sudah ada file `netlify.toml`, Netlify akan otomatis mengisi:
-- **Build command**: `npm run build`
-- **Publish directory**: `dist`
-
-### Langkah 4: Masukkan API Key (PENTING!)
-Sebelum klik "Deploy site", atau setelah deploy pertama gagal:
-1. Masuk ke **Site configuration** > **Environment variables**.
-2. Klik **Add a variable**.
-3. Key: `API_KEY`
-4. Value: `(Masukkan API Key Gemini Anda dari Google AI Studio)`
-5. Simpan dan Redeploy (Trigger deploy).
-
-## Pengembangan Lokal
 
 1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Buat file `.env` di root folder:
-   ```env
-   API_KEY=masukkan_api_key_disini
-   ```
-3. Jalankan server dev:
-   ```bash
-   npm run dev
-   ```
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

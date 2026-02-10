@@ -1,111 +1,127 @@
-export enum EducationLevel {
-  SD = 'SD',
-  SMP = 'SMP',
-  SMA = 'SMA'
-}
 
-export enum PedagogyType {
-  InkuiriDiscovery = 'Inkuiri-Discovery Learning',
-  PjBL = 'Project Based Learning (PjBL)',
-  ProblemSolving = 'Problem Based Learning / Problem Solving',
-  GameBased = 'Game Based Learning',
-  StationLearning = 'Station Learning'
-}
-
-export enum GraduateDimension {
-  Keimanan = 'Keimanan & Ketakwaan',
-  Kewargaan = 'Kewargaan',
-  Kritis = 'Penalaran Kritis',
-  Kreativitas = 'Kreativitas',
-  Kolaborasi = 'Kolaborasi',
-  Kemandirian = 'Kemandirian',
-  Kesehatan = 'Kesehatan',
-  Komunikasi = 'Komunikasi'
-}
-
-export enum PancaCinta {
-  AllahRasul = 'Cinta Allah dan Rasul-Nya',
-  Ilmu = 'Cinta Ilmu',
-  DiriSesama = 'Cinta Diri dan Sesama',
-  Lingkungan = 'Cinta Lingkungan',
-  TanahAir = 'Cinta Tanah Air'
-}
-
-export interface RPMFormData {
-  schoolName: string;
-  teacherName: string;
-  teacherNIP: string;
-  principalName: string;
-  principalNIP: string;
-  level: EducationLevel;
-  gradeClass: string;
-  subject: string;
-  cp: string; // Capaian Pembelajaran
-  tp: string; // Tujuan Pembelajaran
-  material: string;
-  meetingCount: number;
-  duration: string;
-  pedagogies: string[]; // One per meeting
-  dimensions: string[];
+export interface RPMData {
+  satuanPendidikan: string;
+  namaGuru: string;
+  nipGuru: string;
+  namaKepsek: string;
+  nipKepsek: string;
+  jenjang: 'SD' | 'SMP' | 'SMA';
+  kelas: string;
+  mapel: string;
+  cp: string;
+  tpInput: string;
+  materi: string;
+  jumlahPertemuan: number;
+  durasi: string;
+  modelPembelajaran: string[]; // Array of strings per meeting
+  dimensiProfil: string[];
   pancaCinta: string[];
+  
+  // Generated content (filled by AI or templates)
+  tpFinal: string[];
+  profilMurid: string;
+  lintasDisiplin: string;
+  topikPembelajaran: string;
+  lingkunganBelajar: string;
+  pemanfaatanDigital: string;
+  kegiatanPerPertemuan: MeetingActivity[];
+  asesmenPerTP: AssessmentDetail[]; // New field for detailed assessment
 }
 
-// Complex structure to match the detailed PDF requirements
-export interface RPMGeneratedContent {
-  identifikasi: {
-    peserta_didik: string;
-    materi_pelajaran: string;
-    lintas_disiplin: string;
+export interface RubricItem {
+  kriteria: string;
+  berkembang: string;
+  cakap: string;
+  mahir: string;
+}
+
+export interface AssessmentDetail {
+  tp: string;
+  teknikFormatif: string;
+  teknikSumatif: string;
+  instrumen: string[]; // Minimal 5 items
+  rubrik: RubricItem[];
+}
+
+export interface MeetingActivity {
+  pertemuanKe: number;
+  model: string;
+  sintaks: string[];
+  kegiatanAwal: {
+    apersepsi: string;
+    motivasi: string;
+    orientasi: string;
   };
-  desain_pembelajaran: {
-    capaian_pembelajaran_narasi: string;
-    topik_pembelajaran: string;
-    kemitraan: string;
-    lingkungan: string;
-    digital: string;
+  kegiatanInti: {
+    memahami: string;
+    mengaplikasi: string;
+    merefleksi: string;
   };
-  langkah_pembelajaran: {
-    pendahuluan: {
-      salam_sapa: string;
-      aktivitas_pemantik: string;
-      informasi_tujuan: string;
-    };
-    inti: {
-      memahami: string;
-      mengaplikasi: string;
-    };
-    penutup: {
-      refleksi_presentasi: string;
-      kesimpulan: string;
-    };
-  };
+  kegiatanPenutup: string;
   asesmen: {
     awal: string;
     proses: string;
     akhir: string;
+  }
+}
+
+export const PEDAGOGY_MODELS = [
+  "Inkuiri Learning",
+  "Discovery Learning",
+  "Project Base Learning",
+  "Problem Solving",
+  "Problem Base Learning",
+  "Game Based Learning",
+  "Station Learning"
+];
+
+export const DIMENSI_PROFIL = [
+  "Keimanan & Ketakwaan",
+  "Kewargaan",
+  "Penalaran Kritis",
+  "Kreativitas",
+  "Kolaborasi",
+  "Kemandirian",
+  "Kesehatan",
+  "Komunikasi"
+];
+
+export const PANCA_CINTA = [
+  "Cinta Allah dan Rasul-Nya",
+  "Cinta Ilmu",
+  "Cinta Diri dan Sesama",
+  "Cinta Lingkungan",
+  "Cinta Tanah Air"
+];
+
+export const SINTAKS_MAP: Record<string, string[]> = {
+  "Inkuiri Learning": ["Orientasi", "Merumuskan Masalah", "Merumuskan Hipotesis", "Mengumpulkan Data", "Menguji Hipotesis", "Merumuskan Kesimpulan"],
+  "Discovery Learning": ["Pemberian Rangsangan", "Identifikasi Masalah", "Pengumpulan Data", "Pengolahan Data", "Pembuktian", "Menarik Kesimpulan"],
+  "Project Base Learning": ["Pertanyaan Mendasar", "Desain Perencanaan Proyek", "Menyusun Jadwal", "Monitor Peserta Didik", "Menguji Hasil", "Evaluasi Pengalaman"],
+  "Problem Solving": ["Memahami Masalah", "Merencanakan Penyelesaian", "Menyelesaikan Masalah", "Memeriksa Kembali"],
+  "Problem Base Learning": ["Orientasi Masalah", "Mengorganisasi Belajar", "Membimbing Penyelidikan", "Mengembangkan Hasil", "Menganalisis & Evaluasi"],
+  "Game Based Learning": ["Memilih Game", "Penjelasan Aturan", "Bermain Game", "Debriefing/Refleksi"],
+  "Station Learning": ["Rotasi Stasiun", "Eksplorasi Mandiri", "Diskusi Kelompok", "Presentasi Hasil"]
+};
+
+export interface ValidationResult {
+  isValid: boolean;
+  status: 'VALID' | 'REVISI TERBATAS' | 'TIDAK SAH';
+  summary: {
+    strength: string[];
+    weakness: string[];
+    attention: string[];
   };
-  lampiran: {
-    lks: {
-      judul: string;
-      tujuan: string;
-      alat_bahan: string;
-      langkah_kerja: string;
-      pertanyaan_diskusi: string;
-    };
-    rubrik: {
-      aspek1: string; // e.g. Kolaborasi
-      deskripsi1: string;
-      aspek2: string; // e.g. Penalaran Kritis
-      deskripsi2: string;
-    };
-    soal_akhir: {
-      soal1: string;
-      soal2: string;
-      soal3: string;
-      soal4: string;
-      soal5: string;
-      kunci_jawaban: string;
-    };
-    kktp: string; // Narasi KKTP
+  components: {
+    name: string;
+    status: 'OK' | 'WARNING' | 'MISSING';
+    note: string;
+  }[];
+  // Gemini Intelligence Analysis
+  aiAnalysis?: {
+    qualityScore: number; // 0-100
+    deepLearningCheck: string;
+    studentCenteredCheck: string;
+    improvementSuggestions: string;
   };
 }
